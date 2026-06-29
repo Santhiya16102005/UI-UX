@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+/* Light gradient */
+
+background:linear-gradient(120deg,#a1c4fd,#c2e9fb,#fbc2eb,#fcd6e3);
+background-size:300% 300%;
+animation:gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Particle layer */
+
+#particles-js{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+}
+
+/* Login card */
+
+.container{
+position:relative;
+background:rgba(255,255,255,0.8);
+backdrop-filter:blur(10px);
+padding:40px;
+width:320px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+z-index:10;
+}
+
+h2{
+margin-bottom:20px;
+color:#333;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:linear-gradient(45deg,#6a11cb,#2575fc);
+border:none;
+color:white;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+a{
+color:#2575fc;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+}
+
+p{
+margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="container">
+
+<h2>User Login</h2>
+
+<input type="text" placeholder="Username">
+
+<input type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>Don't have an account?
+<a onclick="goRegister()">Register</a>
+</p>
+
+</div>
+
+<script>
+
+function login(){
+alert("Login Successful");
+window.location.href="welcome.html";
+}
+
+function goRegister(){
+window.location.href="register.html";
+}
+
+/* Particle network animation */
+
+particlesJS("particles-js",{
+particles:{
+number:{value:70},
+color:{value:"#ffffff"},
+shape:{type:"circle"},
+opacity:{value:0.6},
+size:{value:3},
+move:{speed:2},
+line_linked:{
+enable:true,
+distance:130,
+color:"#ffffff",
+opacity:0.4,
+width:1
+}
+}
+});
+
+</script>
+
+</body>
+</html>

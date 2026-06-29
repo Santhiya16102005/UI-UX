@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+/* New light gradient background */
+
+background:linear-gradient(135deg,#d4fc79,#96e6a1,#a1c4fd,#c2e9fb);
+background-size:300% 300%;
+animation:gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Particle layer */
+
+#particles-js{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+}
+
+/* Register card */
+
+.container{
+position:relative;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(12px);
+padding:40px;
+width:320px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+z-index:10;
+}
+
+h2{
+margin-bottom:20px;
+color:#333;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:12px;
+background:linear-gradient(45deg,#00c9ff,#92fe9d);
+border:none;
+color:white;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+a{
+color:#00c9ff;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+}
+
+p{
+margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="container">
+
+<h2>Create Account</h2>
+
+<input type="text" placeholder="Username">
+
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Password">
+
+<button onclick="register()">Register</button>
+
+<p>Already have an account?
+<a onclick="goLogin()">Login</a>
+</p>
+
+</div>
+
+<script>
+
+function register(){
+alert("Registration Successful");
+window.location.href="login.html";
+}
+
+function goLogin(){
+window.location.href="login.html";
+}
+
+/* Particle animation */
+
+particlesJS("particles-js",{
+particles:{
+number:{value:70},
+color:{value:"#ffffff"},
+shape:{type:"circle"},
+opacity:{value:0.6},
+size:{value:3},
+move:{speed:2},
+line_linked:{
+enable:true,
+distance:130,
+color:"#ffffff",
+opacity:0.4,
+width:1
+}
+}
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Segoe UI;
+overflow:hidden;
+
+background:linear-gradient(135deg,#ff7eb3,#ff758c,#42e695,#3bb2b8);
+background-size:400% 400%;
+animation:bgmove 10s infinite alternate;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+
+/* moving lines */
+
+.line{
+position:absolute;
+width:200%;
+height:4px;
+background:rgba(255,255,255,0.6);
+box-shadow:0 0 20px white;
+animation:moveLine 6s linear infinite;
+}
+
+.line:nth-child(1){top:20%;}
+.line:nth-child(2){top:50%;animation-duration:8s;}
+.line:nth-child(3){top:75%;animation-duration:10s;}
+
+@keyframes moveLine{
+0%{transform:translateX(-100%);}
+100%{transform:translateX(100%);}
+}
+
+/* welcome card */
+
+.card{
+position:relative;
+padding:70px;
+border-radius:25px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+text-align:center;
+color:white;
+box-shadow:0 0 40px rgba(0,0,0,0.3);
+border:2px solid rgba(255,255,255,0.4);
+}
+
+/* glowing border animation */
+
+.card::before{
+content:"";
+position:absolute;
+top:-3px;
+left:-3px;
+right:-3px;
+bottom:-3px;
+border-radius:25px;
+background:linear-gradient(45deg,#ff00cc,#3333ff,#00ffee,#ffcc00);
+z-index:-1;
+filter:blur(15px);
+animation:glow 6s linear infinite;
+}
+
+@keyframes glow{
+0%{filter:blur(10px) hue-rotate(0deg);}
+100%{filter:blur(10px) hue-rotate(360deg);}
+}
+
+/* floating icon */
+
+.icon{
+font-size:50px;
+margin-bottom:20px;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+/* typing title */
+
+h1{
+font-size:40px;
+margin:10px 0;
+white-space:nowrap;
+overflow:hidden;
+border-right:3px solid white;
+width:0;
+animation:typing 3s steps(20,end) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing{
+from{width:0;}
+to{width:100%;}
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+/* subtitle */
+
+p{
+margin:20px 0;
+font-size:18px;
+}
+
+/* glowing button */
+
+button{
+padding:12px 35px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff512f,#dd2476);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 15px rgba(255,255,255,0.6);
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px rgba(255,255,255,1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+
+<div class="card">
+
+<div class="icon">🚦</div>
+
+<h1>Welcome</h1>
+
+<p>Geo-Context Aware Mobility System</p>
+
+<button onclick="goDashboard()">Start</button>
+
+</div>
+
+<script>
+
+function goDashboard(){
+window.location.href="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>
